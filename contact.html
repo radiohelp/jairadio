@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSN9CFWL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>Contact Us | RadioLite – 24/7 Expert Audio Consultation &amp; Support | Travelzilacan Inc.</title>
+  <meta name="description"
+    content="Contact RadioLite (radiolite.online), operated by Travelzilacan Inc., for expert audio advice, car stereo fitment checks, and satellite radio support. Call our 24/7 toll-free helpline at +1 (888) 855-2405." />
+  <link rel="canonical" href="https://radiolite.online/contact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RadioLite – Travelzilacan Inc." />
+  <meta property="og:title" content="Contact Us | RadioLite – 24/7 Expert Audio Consultation &amp; Support" />
+  <meta property="og:description"
+    content="Contact RadioLite (radiolite.online), operated by Travelzilacan Inc., for expert audio advice, car stereo fitment checks, and satellite radio support. Call +1 (888) 855-2405." />
+  <meta property="og:url" content="https://radiolite.online/contact.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com/" />
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Outfit:wght@400;600;700;800;900&amp;display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+  <!-- CART SIDEBAR -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Cart <span class="cart-count-badge" id="cartCountBadge">0</span></h2>
+      <button class="cart-close-btn" onclick="closeCart()" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty</p>
+        <span>Add some products to get started!</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <p class="cart-shipping-note">Free shipping on orders over $99 · Taxes at checkout</p>
+      <button class="btn-checkout" onclick="checkout()">Proceed to Checkout →</button>
+      <button class="btn-continue" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- DISCLAIMER NOTICE BAR -->
+  <div class="disclaimer-bar" id="disclaimerBar">
+    <div class="disclaimer-bar-inner">
+      <span class="disclaimer-bar-icon">ℹ️</span>
+      <p><strong>Independent Content Provider:</strong> Travelzilacan Inc. (RadioLite) is not affiliated with any brand. Brand names
+        &amp; logos are for representation only. We sell these items and provide subscriptions independently.</p>
+      <button class="disclaimer-bar-close" id="disclaimerBarClose" onclick="dismissDisclaimer()"
+        aria-label="Dismiss notice">✕</button>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <span>⭐ Rated 4.9/5 by 50,000+ customers</span>
+      <a href="tel:+18888552405" class="topbar-phone topbar-phone-main" id="topbarPhone">📞 Call Now: +1 (888) 855-2405
+        — Available 24/7</a>
+      <span>🔒 Free expert consultation</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" id="navLogo">
+        <div class="logo-icon">📻</div>
+        <div class="logo-text">
+          <span class="logo-brand">RadioLite</span>
+          <span class="logo-sub">radiolite.online</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" onclick="closeMobileMenu()">Home</a></li>
+        <li><a href="index.html#services" onclick="closeMobileMenu()">Services</a></li>
+        <li><a href="index.html#products" onclick="closeMobileMenu()">Shop</a></li>
+        <li><a href="index.html#plans" onclick="closeMobileMenu()">Plans</a></li>
+        <li><a href="about.html" onclick="closeMobileMenu()">About</a></li>
+        <li><a href="contact.html" class="active" onclick="closeMobileMenu()" style="color:var(--primary);font-weight:700;">Contact Us</a></li>
+        <!-- Mobile-only call button -->
+        <li class="mobile-only-nav">
+          <a href="tel:+18888552405" class="mobile-call-link">📞 +1 (888) 855-2405</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tel:+18888552405" class="nav-phone nav-phone-cta" id="navPhone">
+          <span class="nav-phone-icon">📞</span>
+          <span class="nav-phone-text">
+            <span class="nav-phone-label">Free Call 24/7</span>
+            <span class="nav-phone-number">+1 (888) 855-2405</span>
+          </span>
+        </a>
+        <button class="nav-cart-btn" onclick="openCart()" aria-label="Open cart">
+          🛒
+          <span class="cart-count" id="navCartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTACT HERO SECTION -->
+  <section class="contact-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Contact Us</span>
+      </div>
+      <span class="section-tag">24/7 Priority Audio Support</span>
+      <h1 class="section-title">Get in Touch with Our <span class="accent-text">Audio Experts</span></h1>
+      <p class="section-desc">
+        Have questions about stereo compatibility, installation, or satellite subscriptions? Our North America-based specialists are ready to assist you around the clock.
+      </p>
+
+      <!-- 4 CALL-FOCUSED ACTION CARDS -->
+      <div class="contact-cards-grid">
+        <!-- Card 1: Direct Phone Call (Featured) -->
+        <div class="contact-card featured">
+          <span class="contact-card-badge">⚡ Fastest Response</span>
+          <div class="contact-card-icon">📞</div>
+          <h3>Call Toll-Free</h3>
+          <p>Instant direct connection with a certified radio technician. Zero automated menus.</p>
+          <span class="card-action-value">+1 (888) 855-2405</span>
+          <a href="tel:+18888552405" class="btn-contact-action primary">
+            <span>Call Now (Free)</span> →
+          </a>
+        </div>
+
+        <!-- Card 2: Instant Callback Pop-up Trigger -->
+        <div class="contact-card">
+          <div class="contact-card-icon">⏱️</div>
+          <h3>Request Instant Call</h3>
+          <p>Prefer us to ring your phone? Enter your number and a specialist will call you in 60s.</p>
+          <span class="card-action-value" style="font-size:1.05rem;color:var(--text2);">Immediate Callout</span>
+          <button type="button" class="btn-contact-action outline" onclick="openCallModal()">
+            <span>Open Call Pop-Up</span> 📱
+          </button>
+        </div>
+
+        <!-- Card 3: Email Support -->
+        <div class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <h3>Email Department</h3>
+          <p>For custom invoice inquiries, commercial fleets, or documentation requests.</p>
+          <span class="card-action-value" style="font-size:0.85rem;word-break:break-all;"><a href="mailto:support@radiolite.online">support@radiolite.online</a></span>
+          <a href="mailto:support@radiolite.online" class="btn-contact-action outline">
+            <span>Send Email</span> →
+          </a>
+        </div>
+
+        <!-- Card 4: Office Location -->
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <h3>Headquarters</h3>
+          <p>Travelzilacan Inc.<br />Apt 1708, 9 Lisa Street<br />Brampton, ON L6T 4E7, Canada</p>
+          <span class="card-action-value" style="font-size:0.95rem;color:var(--green);">🟢 Open 24/7 / 365 Days</span>
+          <a href="tel:+18888552405" class="btn-contact-action outline">
+            <span>Call Reception</span> →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTACT SPLIT SECTION (Callout + Form) -->
+  <section class="contact-main-section">
+    <div class="container">
+      <div class="contact-split-grid">
+
+        <!-- LEFT COLUMN: Why Call Us / Expert Callout -->
+        <div class="contact-info-col">
+          <div class="expert-callout-card">
+            <div class="expert-callout-badge">
+              <span class="live-dot-pulse"></span>
+              <span>Audio Technicians On Duty</span>
+            </div>
+            <h3>Why Calling Is 10x Faster Than Email</h3>
+            <p>
+              Vehicle audio systems can be complicated. Between wiring harnesses, dash kit sizing, steering wheel controls, and antenna adapters, speaking with a pro prevents order mistakes and saves you hours.
+            </p>
+
+            <a href="tel:+18888552405" class="expert-call-button">
+              <span class="btn-icon-large">📞</span>
+              <div>
+                <span style="display:block;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;">Toll-Free Helpline</span>
+                <span class="phone-num-large">+1 (888) 855-2405</span>
+              </div>
+            </a>
+
+            <ul class="benefits-checklist">
+              <li>
+                <span class="check">✓</span>
+                <span><strong>Instant Fitment Check:</strong> Tell us your vehicle make, model &amp; year. We'll tell you what fits.</span>
+              </li>
+              <li>
+                <span class="check">✓</span>
+                <span><strong>Exclusive Phone-Only Discounts:</strong> Save up to 25% on select bundles not shown online.</span>
+              </li>
+              <li>
+                <span class="check">✓</span>
+                <span><strong>Subscription Activation:</strong> Immediate over-the-phone radio ID registration and signal refresh.</span>
+              </li>
+              <li>
+                <span class="check">✓</span>
+                <span><strong>100% Free Consultation:</strong> No obligation to buy, no sales pressure.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Specialist Team Spotlight -->
+          <div class="agent-spotlight-card">
+            <div class="agent-avatar-wrap">
+              <div class="agent-avatar">🎧</div>
+              <span class="agent-status-dot"></span>
+            </div>
+            <div class="agent-spotlight-info">
+              <h4>Direct Technician Desk</h4>
+              <p>Our Brampton-based team is answering calls live right now.</p>
+              <span class="agent-badge">🟢 Average wait time: &lt; 15 seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Contact Form -->
+        <div class="contact-form-col">
+          <div class="cta-form-wrap">
+            <form class="cta-form" id="contactForm" onsubmit="submitForm(event)">
+              <h3>Send a Consultation Request</h3>
+              <p style="font-size:0.88rem;color:var(--muted);margin-top:-14px;margin-bottom:20px;">
+                Prefer written communication? Fill out the form below and an audio specialist will review your request.
+              </p>
+
+              <div class="form-row">
+                <input type="text" id="formName" placeholder="Your Full Name *" required />
+              </div>
+
+              <div class="form-row">
+                <input type="email" id="formEmail" placeholder="Email Address *" required />
+              </div>
+
+              <div class="form-row">
+                <input type="tel" id="formPhone" placeholder="Phone Number (for faster response)" />
+              </div>
+
+              <div class="form-row">
+                <input type="text" id="formVehicle" placeholder="Vehicle Year, Make &amp; Model (e.g. 2021 Ford F-150)" />
+              </div>
+
+              <div class="form-row">
+                <select id="formService">
+                  <option value="">What can we help you with?</option>
+                  <option>Satellite Radio Subscription &amp; Activation</option>
+                  <option>Touchscreen / Apple CarPlay Receiver Advice</option>
+                  <option>Vehicle Fitment &amp; Compatibility Check</option>
+                  <option>Order Tracking &amp; Delivery Support</option>
+                  <option>Professional Installation Consultation</option>
+                  <option>Warranty, Returns &amp; Exchanges</option>
+                  <option>General Question</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <textarea id="formMsg" placeholder="Tell us about what you need or what radio system you're considering..." rows="4"></textarea>
+              </div>
+
+              <div class="form-row" style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+                <input type="checkbox" id="callMeFast" style="width:auto;cursor:pointer;" checked />
+                <label for="callMeFast" style="font-size:0.82rem;color:var(--text2);cursor:pointer;">
+                  📞 <strong>Call me on my phone</strong> as soon as an agent is free
+                </label>
+              </div>
+
+              <button type="submit" class="btn-primary full-w" id="formSubmitBtn" style="width:100%;justify-content:center;">
+                Submit Request →
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="contact-faq-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Frequently Asked Questions</span>
+        <h2 class="section-title">Common Questions &amp; <span class="accent-text">Answers</span></h2>
+        <p class="section-desc">Quick answers to help you navigate your order, subscriptions, and compatibility.</p>
+      </div>
+
+      <div class="faq-list">
+        <!-- FAQ 1 -->
+        <div class="faq-item open">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What is the fastest way to get support or place an order?</span>
+            <span class="faq-icon-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Calling our toll-free line at <strong>+1 (888) 855-2405</strong> connects you directly to a specialist in under 15 seconds. We can verify stereo compatibility, set up your subscription, and check warehouse inventory in real time.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Are you affiliated with SiriusXM® or automobile manufacturers?</span>
+            <span class="faq-icon-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              No. Travelzilacan Inc. (RadioLite) operates strictly as an independent retailer and content service provider. Brand names, logos, and trademarks are used solely for illustrative and compatibility representation. Products and services are also available on brand owners' respective platforms.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Can I get special discounts if I call over the phone?</span>
+            <span class="faq-icon-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Yes! We regularly provide manufacturer package rebates, complimentary wiring harness kits, and promotional subscription bundles that are exclusively available to phone callers.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How do I check if a radio receiver fits my dashboard?</span>
+            <span class="faq-icon-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Simply give us a call with your vehicle's exact make, model, and year (along with whether you have factory steering wheel controls or an amplified sound system). Our certified technicians look up your car in our master fitment database immediately.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What are your customer service hours?</span>
+            <span class="faq-icon-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Our telephone assistance is available <strong>24 hours a day, 7 days a week, 365 days a year</strong>. No matter what time zone you are driving in, an audio expert is ready to take your call.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCLAIMER SECTION -->
+  <section class="disclaimer-section" id="disclaimer">
+    <div class="container">
+      <div class="disclaimer-inner">
+        <div class="disclaimer-icon-col">
+          <div class="disclaimer-shield">⚖️</div>
+          <h2>Important Disclaimer</h2>
+        </div>
+        <div class="disclaimer-content-col">
+          <div class="disclaimer-block">
+            <div class="dblock-badge">Independence</div>
+            <div class="dblock-body">
+              <h3>Independent Content Provider &amp; Retailer</h3>
+              <p>
+                Travelzilacan Inc. (RadioLite) is an independent provider of satellite radio products and third-party subscription support. We are not owned, operated, or endorsed by Sirius XM Radio Inc. or any other trademark owner.
+              </p>
+            </div>
+          </div>
+
+          <div class="disclaimer-block">
+            <div class="dblock-badge">Contact &amp; Notice</div>
+            <div class="dblock-body">
+              <h3>External Links &amp; Brand Inquiries</h3>
+              <p>
+                If you have questions regarding any content or brand representation on this site (radiolite.online), contact us at
+                <a href="mailto:support@radiolite.online" class="disclaimer-email">support@radiolite.online</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-link">
+            <div class="logo-icon">📻</div>
+            <div class="logo-text">
+              <span class="logo-brand">RadioLite</span>
+              <span class="logo-sub">radiolite.online</span>
+            </div>
+          </a>
+          <p>Premium satellite radio systems and expert in-vehicle audio solutions for drivers who demand the very best.</p>
+          <a href="tel:+18888552405" class="footer-phone-link" id="footerPhone">📞 +1 (888) 855-2405</a>
+          <p style="margin-top:10px;margin-bottom:6px;font-size:.82rem;color:#9ca3af;">📍 Apt 1708, 9 Lisa Street, Brampton, ON L6T 4E7, Canada</p>
+          <p style="margin-top:0;font-size:.82rem;color:#9ca3af;">🌐 <a href="https://radiolite.online/" style="color:#93c5fd;">radiolite.online</a> · ✉️ <a href="mailto:support@radiolite.online" style="color:#93c5fd;">support@radiolite.online</a></p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="index.html#products">Satellite Receivers</a></li>
+            <li><a href="index.html#products">In-Dash Stereos</a></li>
+            <li><a href="index.html#products">CarPlay Systems</a></li>
+            <li><a href="index.html#products">Bundle Deals</a></li>
+            <li><a href="index.html#products">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="index.html#plans">Subscription Plans</a></li>
+            <li><a href="index.html#services">Installation</a></li>
+            <li><a href="index.html#services">Repair &amp; Upgrade</a></li>
+            <li><a href="index.html#services">Expert Support</a></li>
+            <li><a href="contact.html">Free Consultation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer-strip" id="footerDisclaimerStrip">
+        <p>⚖️ <strong>Disclaimer:</strong> Travelzilacan Inc. (RadioLite) is an independent content provider and retailer. We are not affiliated with any brand. Brand names and logos are used for representation purposes only. We sell these products and provide subscription services independently.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Travelzilacan Inc. (<a href="https://radiolite.online/" style="color:inherit;text-decoration:underline;">radiolite.online</a>). All rights reserved. <span class="footer-indie-badge">Independent Retailer</span></p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook" class="soc-btn">f</a>
+          <a href="#" aria-label="Twitter" class="soc-btn">𝕏</a>
+          <a href="#" aria-label="Instagram" class="soc-btn">📸</a>
+          <a href="#" aria-label="YouTube" class="soc-btn">▶</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       CALL-FOCUSED POP-UP MODAL
+       High-converting call modal with instant dial & callback form
+       ============================================================ -->
+  <div class="call-modal-overlay" id="callModalOverlay" onclick="closeCallModal(event)">
+    <div class="call-modal" id="callModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <!-- Mobile bottom-sheet drag handle -->
+      <div class="call-modal-drag-handle" aria-hidden="true"></div>
+
+      <!-- Close button -->
+      <button class="call-modal-close" onclick="closeCallModal()" aria-label="Close dialog">✕</button>
+
+      <!-- Live badge -->
+      <div class="call-modal-badge">
+        <span class="live-dot-pulse"></span>
+        <span>Live Specialist Available · Zero Wait Time</span>
+      </div>
+
+      <!-- Header -->
+      <div class="call-modal-header">
+        <div class="call-modal-icon-bubble">
+          <span class="bubble-icon">📞</span>
+        </div>
+        <h2 id="modalTitle">Speak with a Live Audio Specialist Now</h2>
+        <p>Get instant fitment verification, exclusive phone-only discounts, and immediate answers for your vehicle.</p>
+      </div>
+
+      <!-- Call Hero Box -->
+      <div class="call-modal-hero-box">
+        <span class="modal-box-tag">⚡ Toll-Free 24/7 Priority Line</span>
+        <a href="tel:+18888552405" class="call-modal-btn" id="modalCallBtn">
+          <span class="btn-icon">📞</span>
+          <div class="btn-text-wrap">
+            <span class="btn-subtext">Tap to Call Directly</span>
+            <span class="btn-main-num">+1 (888) 855-2405</span>
+          </div>
+        </a>
+        <p class="modal-call-guarantee">⚡ Average connection time: under 15 seconds</p>
+      </div>
+
+      <!-- Divider -->
+      <div class="modal-divider">
+        <span>OR REQUEST AN INSTANT CALLBACK</span>
+      </div>
+
+      <!-- Fast Callback Form -->
+      <form class="modal-callback-form" id="modalCallbackForm" onsubmit="handleCallbackSubmit(event)">
+        <div class="callback-input-group">
+          <input type="tel" id="callbackPhone" placeholder="Enter your phone number..." required pattern="[0-9\-\+\(\)\s]{7,}" />
+          <button type="submit" class="btn-callback-submit" id="btnCallbackSubmit">Call Me Now ➔</button>
+        </div>
+        <span class="callback-note">🔒 100% Free Consultation. No spam, ever.</span>
+      </form>
+
+      <!-- Trust Badges -->
+      <div class="modal-trust-row">
+        <div class="trust-item">
+          <span class="trust-icon">🚗</span>
+          <span>Fitment Check</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">💰</span>
+          <span>Secret Discounts</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">⭐</span>
+          <span>4.9/5 Rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CALL PROMPT PILL (Desktop) -->
+  <div class="floating-call-pill" onclick="openCallModal()" title="Click to speak with an audio technician">
+    <span class="pill-dot"></span>
+    <span class="pill-text">Live Specialist On Duty:</span>
+    <span class="pill-phone">📞 +1 (888) 855-2405</span>
+  </div>
+
+  <!-- FLOATING CALL BUTTON (Mobile) -->
+  <a href="tel:+18888552405" class="float-call-fab" id="floatCallFab" aria-label="Call us now">
+    <span class="float-call-pulse"></span>
+    <span class="float-call-icon">📞</span>
+  </a>
+
+  <!-- MOBILE STICKY CTA -->
+  <div class="mobile-sticky-cta" id="mobileStickyBar">
+    <a href="tel:+18888552405" class="mobile-call-btn mobile-call-primary" id="mobilePrimaryCallBtn">
+      <span class="mobile-call-pulse-ring"></span>
+      <span class="mob-call-icon">📞</span>
+      <span class="mob-call-content">
+        <span class="mob-call-label">Tap to Call FREE</span>
+        <span class="mob-call-num">+1 (888) 855-2405</span>
+      </span>
+    </a>
+    <button class="mobile-cart-btn" onclick="openCart()">🛒 <span id="mobileStickyCount">0</span></button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
